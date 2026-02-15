@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - جيوساف للتحقيقات الجيوتقنية</title>
+    <!-- ربط ملفات CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- إضافة CSS خاص بصفحة التواصل -->
+    <style>
+        .contact-page {
+            padding: 100px 0;
+            background-color: var(--sand-color);
+            position: relative;
+        }
+        
+        .contact-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--dark-brown), var(--light-brown), var(--dark-brown));
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-form {
+            flex: 2;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+            border: 2px solid var(--medium-brown);
+        }
+        
+        .contact-info-card {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+            transition: transform 0.3s ease;
+            border-right: 4px solid var(--dark-brown);
+        }
+        
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-info-card i {
+            font-size: 2rem;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-brown);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: var(--light-gray);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--dark-brown);
+            box-shadow: 0 0 0 3px rgba(93, 46, 13, 0.2);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .success-message {
+            background-color: var(--dark-brown);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid var(--light-brown);
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 50px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+            border: 3px solid var(--medium-brown);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .social-contact {
+            margin-top: 30px;
+        }
+        
+        .social-contact h3 {
+            margin-bottom: 15px;
+            color: var(--dark-brown);
+        }
+        
+        .social-contact-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-contact-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(217, 167, 96, 0.2);
+            border-radius: 50%;
+            color: var(--dark-brown);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--medium-brown);
+        }
+        
+        .social-contact-links a:hover {
+            background-color: var(--dark-brown);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+        
+        .contact-hours {
+            margin-top: 30px;
+        }
+        
+        .contact-hours h3 {
+            margin-bottom: 15px;
+            color: var(--dark-brown);
+        }
+        
+        .hours-list {
+            list-style: none;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--medium-brown);
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .video-section {
+            padding: 100px 0;
+            background-color: var(--white);
+            position: relative;
+        }
+        
+        .video-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--dark-brown), var(--light-brown), var(--dark-brown));
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            margin-bottom: 30px;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+            border: 3px solid var(--medium-brown);
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.jpg" alt="شعار جيوساف">
+                </a>
+            </div>
+            <div class="language-switcher">
+                <button id="lang-ar" class="lang-button active">AR</button>
+                <button id="lang-en" class="lang-button">EN</button>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                <li><a href="about.html" data-translate="about">عن الشركة</a></li>
+                <li><a href="services.html" data-translate="services">خدماتنا</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- صورة الغلاف -->
+    <section class="page-header" style="background-image: url('images/t1.jpg');">
+        <div class="overlay"></div>
+        <div class="container">
+            <h1><span data-translate="contact">تواصل معنا</span></h1>
+            <div class="breadcrumb">
+                <a href="index.html" data-translate="home">الرئيسية</a> / <span data-translate="contact">تواصل معنا</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="contact-page">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2 data-translate="contactUs">تواصل معنا</h2>
+                <p data-translate="contactUsDesc">نحن هنا للإجابة على استفساراتكم وتقديم المساعدة</p>
+            </div>
+            
+            <div class="contact-container reveal">
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3 data-translate="address">العنوان</h3>
+                        <p data-translate="addressText">المملكة العربية السعودية، الرياض، طريق الملك فهد، مبنى الأعمال، الطابق الخامس</p>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <i class="fas fa-phone"></i>
+                        <h3 data-translate="phone">الهاتف</h3>
+                        <p>+966 12 345 6789</p>
+                        <p>+966 12 345 6780</p>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3 data-translate="email">البريد الإلكتروني</h3>
+                        <p>info@geossaf.com</p>
+                        <p>support@geossaf.com</p>
+                    </div>
+                    
+                    <div class="social-contact">
+                        <h3 data-translate="followUs">تابعنا على وسائل التواصل الاجتماعي</h3>
+                        <div class="social-contact-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-hours">
+                        <h3 data-translate="workingHours">ساعات العمل</h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span data-translate="sundayThursday">الأحد - الخميس</span>
+                                <span data-translate="hours1">8:00 ص - 5:00 م</span>
+                            </li>
+                            <li>
+                                <span data-translate="friday">الجمعة</span>
+                                <span data-translate="closed">مغلق</span>
+                            </li>
+                            <li>
+                                <span data-translate="saturday">السبت</span>
+                                <span data-translate="hours2">9:00 ص - 2:00 م</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 data-translate="sendMessage">أرسل لنا رسالة</h3>
+                    <p data-translate="formInstructions">يرجى ملء النموذج أدناه وسنقوم بالرد عليك في أقرب وقت ممكن</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-translate="fullName">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" placeholder="أدخل اسمك الكامل" data-translate-placeholder="enterFullName">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" data-translate="emailAddress">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" placeholder="أدخل بريدك الإلكتروني" data-translate-placeholder="enterEmail">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" data-translate="phoneNumber">رقم الهاتف</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="أدخل رقم هاتفك" data-translate-placeholder="enterPhoneNumber">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" data-translate="subject">الموضوع</label>
+                            <input type="text" id="subject" class="form-control" placeholder="أدخل موضوع الرسالة" data-translate-placeholder="enterSubject">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" data-translate="message">الرسالة</label>
+                            <textarea id="message" class="form-control" placeholder="أدخل رسالتك هنا" data-translate-placeholder="enterMessage"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" data-translate="sendMessageButton">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map-container reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.6554831255547!2d46.67244287506945!3d24.713454277992103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f03890d489399%3A0xba974d1c98e79fd5!2sKing%20Fahd%20Rd%2C%20Riyadh%20Saudi%20Arabia!5e0!3m2!1sen!2sus!4v1653395780461!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفيديو -->
+    <section class="video-section">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>شاهد فيديو عن شركتنا</h2>
+            </div>
+            
+            <div class="video-container reveal">
+                <video autoplay muted loop>
+                    <source src="videos/vid.mp4" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- الذيل -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="شعار جيوساف">
+                    <h3>جيوساف</h3>
+                </div>
+                <p>شركة متخصصة في التحقيقات الجيوتقنية وفحص التربة، نقدم خدمات عالية الجودة بأحدث التقنيات والمعدات.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن الشركة</a></li>
+                    <li><a href="services.html">خدماتنا</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>خدماتنا</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html">فحص التربة</a></li>
+                    <li><a href="services.html">الدراسات الجيوتقنية</a></li>
+                    <li><a href="services.html">حفر الآبار الاستكشافية</a></li>
+                    <li><a href="services.html">تقارير التربة</a></li>
+                    <li><a href="services.html">الاستشارات الهندسية</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <div class="footer-video">
+                    <video width="100%" autoplay muted loop>
+                        <source src="videos/vid.mp4" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 جيوساف للتحقيقات الجيوتقنية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- زر التمرير للأعلى -->
+    <div class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- ربط ملفات JavaScript -->
+    <script src="js/language.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <!-- JavaScript خاص بصفحة التواصل -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // التحقق من نموذج الاتصال
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // التحقق من الحقول
+                    let isValid = true;
+                    const name = document.getElementById('name');
+                    const email = document.getElementById('email');
+                    const phone = document.getElementById('phone');
+                    const subject = document.getElementById('subject');
+                    const message = document.getElementById('message');
+                    
+                    if (name.value.trim() === '') {
+                        isValid = false;
+                        showError(name, 'يرجى إدخال الاسم الكامل');
+                    } else {
+                        removeError(name);
+                    }
+                    
+                    if (email.value.trim() === '') {
+                        isValid = false;
+                        showError(email, 'يرجى إدخال البريد الإلكتروني');
+                    } else if (!isValidEmail(email.value)) {
+                        isValid = false;
+                        showError(email, 'يرجى إدخال بريد إلكتروني صحيح');
+                    } else {
+                        removeError(email);
+                    }
+                    
+                    if (phone.value.trim() === '') {
+                        isValid = false;
+                        showError(phone, 'يرجى إدخال رقم الهاتف');
+                    } else {
+                        removeError(phone);
+                    }
+                    
+                    if (subject.value.trim() === '') {
+                        isValid = false;
+                        showError(subject, 'يرجى إدخال موضوع الرسالة');
+                    } else {
+                        removeError(subject);
+                    }
+                    
+                    if (message.value.trim() === '') {
+                        isValid = false;
+                        showError(message, 'يرجى إدخال الرسالة');
+                    } else {
+                        removeError(message);
+                    }
+                    
+                    if (isValid) {
+                        // إرسال النموذج (هنا يمكن إضافة كود الإرسال الفعلي)
+                        showSuccess();
+                        contactForm.reset();
+                    }
+                });
+            }
+            
+            // دالة للتحقق من صحة البريد الإلكتروني
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            // دالة لإظهار رسالة الخطأ
+            function showError(input, message) {
+                const formGroup = input.parentElement;
+                let errorElement = formGroup.querySelector('.error-message');
+                
+                if (!errorElement) {
+                    errorElement = document.createElement('div');
+                    errorElement.className = 'error-message';
+                    formGroup.appendChild(errorElement);
+                }
+                
+                errorElement.textContent = message;
+                input.classList.add('error');
+            }
+            
+            // دالة لإزالة رسالة الخطأ
+            function removeError(input) {
+                const formGroup = input.parentElement;
+                const errorElement = formGroup.querySelector('.error-message');
+                
+                if (errorElement) {
+                    formGroup.removeChild(errorElement);
+                }
+                
+                input.classList.remove('error');
+            }
+            
+            // دالة لإظهار رسالة النجاح
+            function showSuccess() {
+                const successMessage = document.createElement('div');
+                successMessage.className = 'success-message';
+                successMessage.textContent = 'تم إرسال رسالتك بنجاح! سنقوم بالرد عليك في أقرب وقت ممكن.';
+                
+                const form = document.getElementById('contactForm');
+                form.parentElement.insertBefore(successMessage, form.nextSibling);
+                
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

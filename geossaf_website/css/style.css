@@ -1,0 +1,1165 @@
+/* الألوان الرئيسية للموقع */
+:root {
+    --dark-green: #0A5640;
+    --light-brown: #D9A760;
+    --medium-brown: #B67F44;
+    --dark-brown: #5D2E0D;
+    --very-dark-brown: #3A1C08;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --dark-gray: #333333;
+    --sand-color: #F2D6A2;
+}
+
+/* إعادة تعيين الأنماط الافتراضية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    direction: rtl;
+}
+
+body {
+    background-color: var(--light-gray);
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+/* تنسيق الروابط */
+a {
+    text-decoration: none;
+    color: var(--dark-brown);
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--medium-brown);
+}
+
+/* تنسيق العناوين */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--dark-brown);
+}
+
+/* الحاوية الرئيسية */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* شريط التنقل */
+.navbar {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(93, 46, 13, 0.15);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 15px 0;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid var(--medium-brown);
+}
+
+.navbar.scrolled {
+    padding: 10px 0;
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--medium-brown);
+    border-radius: 50%;
+    padding: 2px;
+}
+
+.navbar.scrolled .logo img {
+    height: 50px;
+}
+
+/* أنماط زر اللغة */
+.language-switcher {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+    border: 2px solid var(--medium-brown); /* Add border to the container */
+    border-radius: 30px; /* Rounded corners for the container */
+    overflow: hidden; /* Hide overflow for inner buttons */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for the container */
+}
+
+.language-switcher .lang-button {
+    background-color: var(--light-gray); /* Light background */
+    border: none; /* Remove individual button borders */
+    color: var(--dark-gray); /* Set font color to black */
+    padding: 10px 20px; /* Increased padding */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 700; /* Bolder font */
+    font-size: 16px; /* Larger font size */
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+}
+
+.language-switcher .lang-button.active {
+    background-color: var(--dark-brown); /* Darker background for active */
+    color: var(--white); /* White text for active button */
+}
+
+.language-switcher .lang-button:hover {
+    background-color: var(--medium-brown); /* Hover effect */
+    color: var(--white); /* White text on hover */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-right: 20px;
+}
+
+.nav-links li:last-child {
+    margin-right: 0;
+}
+
+.nav-links a {
+    font-weight: 600;
+    font-size: 16px;
+    padding: 10px;
+    position: relative;
+    color: var(--dark-brown);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--medium-brown);
+    bottom: 0;
+    right: 0;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: var(--dark-brown);
+}
+
+/* القسم الرئيسي */
+.hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(93, 46, 13, 0.7), rgba(182, 127, 68, 0.5));
+    z-index: -1;
+}
+
+.hero-content {
+    color: var(--white);
+    max-width: 800px;
+    padding: 20px;
+    animation: fadeIn 1.5s ease;
+    background-color: rgba(93, 46, 13, 0.6);
+    border-radius: 15px;
+    border: 2px solid var(--light-brown);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--dark-brown);
+    color: var(--white);
+    border-radius: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--medium-brown);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background-color: var(--medium-brown);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--light-brown);
+}
+
+.btn-outline:hover {
+    background-color: var(--light-brown);
+    color: var(--dark-brown);
+}
+
+/* قسم عن الشركة */
+.about {
+    padding: 100px 0;
+    background-color: var(--white);
+    position: relative;
+}
+
+.about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--dark-brown), var(--light-brown), var(--dark-brown));
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    display: inline-block;
+    color: var(--dark-brown);
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(to right, var(--dark-brown), var(--light-brown));
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 1;
+    padding: 0 20px;
+    min-width: 300px;
+}
+
+.about-image {
+    flex: 1;
+    padding: 0 20px;
+    min-width: 300px;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+    transition: transform 0.3s ease;
+    border: 3px solid var(--medium-brown);
+}
+
+.about-image img:hover {
+    transform: scale(1.03);
+}
+
+/* قسم الخدمات */
+.services {
+    padding: 100px 0;
+    background-color: var(--sand-color);
+    position: relative;
+}
+
+.services::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--dark-brown), var(--light-brown), var(--dark-brown));
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid var(--medium-brown);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(93, 46, 13, 0.3);
+}
+
+.service-image {
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--medium-brown);
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.1);
+}
+
+.service-content {
+    padding: 20px;
+}
+
+.service-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+}
+
+/* صورة كبيرة بدلاً من معرض الصور */
+.featured-image {
+    padding: 100px 0;
+    background-color: var(--white);
+    position: relative;
+}
+
+.featured-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--dark-brown), var(--light-brown), var(--dark-brown));
+}
+
+.large-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(93, 46, 13, 0.3);
+    margin: 0 auto;
+    max-width: 1000px;
+    border: 5px solid var(--medium-brown);
+}
+
+.large-featured-image {
+    width: 100%;
+    display: block;
+    transition: transform 0.8s ease;
+}
+
+.large-image-container:hover .large-featured-image {
+    transform: scale(1.05);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(93, 46, 13, 0.9), rgba(93, 46, 13, 0.5), transparent);
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    transform: translateY(100%);
+    transition: transform 0.5s ease;
+}
+
+.large-image-container:hover .image-caption {
+    transform: translateY(0);
+}
+
+/* قسم التواصل */
+.contact {
+    padding: 100px 0;
+    background-color: var(--sand-color);
+    position: relative;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--dark-brown), var(--light-brown), var(--dark-brown));
+}
+
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    padding: 0 20px;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(93, 46, 13, 0.2);
+    transition: transform 0.3s ease;
+    border-right: 4px solid var(--dark-brown);
+}
+
+.contact-info-item:hover {
+    transform: translateY(-5px);
+}
+
+.contact-info-item i {
+    font-size: 1.5rem;
+    color: var(--dark-brown);
+    margin-left: 15px;
+}
+
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+    border: 2px solid var(--medium-brown);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--medium-brown);
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: var(--light-gray);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--dark-brown);
+    box-shadow: 0 0 0 3px rgba(93, 46, 13, 0.2);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* الذيل */
+.footer {
+    background-color: var(--dark-brown);
+    color: var(--white);
+    padding: 50px 0 20px;
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(to right, var(--medium-brown), var(--light-brown), var(--medium-brown));
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 30px;
+    padding: 0 15px;
+}
+
+.footer-section h3 {
+    color: var(--light-brown);
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 2px;
+    background-color: var(--light-brown);
+    bottom: 0;
+    right: 0;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: var(--sand-color);
+}
+
+.footer-links a:hover {
+    color: var(--light-brown);
+}
+
+.social-links {
+    display: flex;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(217, 167, 96, 0.2);
+    border-radius: 50%;
+    margin-left: 10px;
+    color: var(--light-brown);
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--light-brown);
+    color: var(--dark-brown);
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(217, 167, 96, 0.3);
+    padding-top: 20px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* التأثيرات الحركية */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .about-content {
+        flex-direction: column;
+    }
+    
+    .about-text, .about-image {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-container {
+        position: relative;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        box-shadow: 0 5px 10px rgba(93, 46, 13, 0.2);
+        transform: translateY(-150%);
+        opacity: 0;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid var(--medium-brown);
+    }
+    
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .nav-links li {
+        margin: 10px 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+}
+
+/* تأثيرات إضافية */
+.scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--dark-brown);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+    border: 2px solid var(--light-brown);
+}
+
+.scroll-to-top.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    background-color: var(--medium-brown);
+    transform: translateY(-3px);
+}
+
+/* تأثيرات التمرير */
+.reveal {
+    position: relative;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* تنسيق الفيديو في الصفحة الرئيسية */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* نسبة 16:9 */
+    margin-bottom: 30px;
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+    border: 3px solid var(--medium-brown);
+}
+
+/* تنسيق صفحة اتصل بنا */
+.contact-us {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    margin-top: 50px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(93, 46, 13, 0.2);
+    border: 3px solid var(--medium-brown);
+}
+
+/* تنسيق الشعار في الذيل */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.footer-logo img {
+    height: 80px;
+    margin-left: 15px;
+    border: 2px solid var(--light-brown);
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* تنسيق الفيديو في الذيل */
+.footer-video {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 3px solid var(--light-brown);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.footer-video video {
+    width: 100%;
+}
+
+/* تأثيرات إضافية للصورة الكبيرة */
+.text-center {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.large-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.large-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(93, 46, 13, 0.3) 0%, rgba(0, 0, 0, 0) 50%);
+    pointer-events: none;
+}
+
+/* تأثيرات نبض للشعار */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 1s ease;
+}
+
+/* تأثير تحوم الأزرار */
+.btn-hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(93, 46, 13, 0.3);
+}
+
+/* تأثير تحوم بطاقات الخدمات */
+.card-hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px rgba(93, 46, 13, 0.3);
+}
+
+/* تأثير تحوم عناصر المعرض */
+.gallery-hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(93, 46, 13, 0.3);
+}
+
+/* تأثير الشريط العلوي عند التمرير */
+.navbar-scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 5px 15px rgba(93, 46, 13, 0.2);
+}
+
+/* تأثير تكبير الصور */
+.zoomed {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1.5);
+    z-index: 9999;
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+/* تأثير الأسئلة الشائعة */
+.faq-item {
+    margin-bottom: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(93, 46, 13, 0.1);
+    border: 1px solid var(--medium-brown);
+}
+
+.faq-question {
+    padding: 15px 20px;
+    background-color: var(--light-brown);
+    color: var(--dark-brown);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.faq-answer {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    background-color: var(--white);
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-answer p {
+    padding: 15px 20px;
+}
+
+.faq-item.active .faq-answer {
+    padding: 15px 20px;
+}
+
+
+/* أنماط زر تبديل اللغة */
+.language-toggle {
+    margin-left: 1rem;
+}
+
+.lang-btn {
+    background: var(--medium-brown);
+    color: var(--white);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lang-btn:hover {
+    background: var(--dark-brown);
+    transform: translateY(-2px);
+}
+
+.lang-btn i {
+    font-size: 1rem;
+}
+
+/* تحسينات للغة الإنجليزية */
+[dir="ltr"] {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+[dir="ltr"] .navbar-container {
+    flex-direction: row;
+}
+
+[dir="ltr"] .nav-links {
+    flex-direction: row;
+}
+
+[dir="ltr"] .hero-content {
+    text-align: left;
+}
+
+[dir="ltr"] .about-content {
+    flex-direction: row;
+}
+
+[dir="ltr"] .contact-container {
+    flex-direction: row;
+}
+
+[dir="ltr"] .footer-container {
+    flex-direction: row;
+}
+
+[dir="ltr"] .language-toggle {
+    margin-left: 0;
+    margin-right: 1rem;
+}
+
+/* تحسينات الاستجابة للغة الإنجليزية */
+@media (max-width: 768px) {
+    [dir="ltr"] .about-content {
+        flex-direction: column;
+    }
+    
+    [dir="ltr"] .contact-container {
+        flex-direction: column;
+    }
+    
+    [dir="ltr"] .footer-container {
+        flex-direction: column;
+    }
+}
+
+/* تحسينات إضافية للانتقال بين اللغات */
+.fade-transition {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.fade-transition.active {
+    opacity: 1;
+}
+
+
+
+/* أنماط زر تبديل اللغة */
+.language-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.language-switch button {
+    background-color: var(--dark-brown);
+    color: var(--white);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.language-switch button:hover {
+    background-color: var(--light-brown);
+}
+
+
+
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    margin-left: 20px; /* Adjust as needed */
+}
+
+.language-switcher .lang-button {
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 5px 10px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.language-switcher .lang-button.active,
+.language-switcher .lang-button:hover {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+
+/* English Version Styles */
+body.english {
+    direction: ltr;
+    font-family: 'Roboto', 'Open Sans', sans-serif;
+}
+
+body.english .navbar-container {
+    flex-direction: row;
+}
+
+body.english .language-switcher {
+    order: 3;
+}
+
+body.english .nav-links {
+    order: 2;
+}
+
+body.english .logo {
+    order: 1;
+}
+
+body.english .hero-content h1 {
+    font-family: 'Roboto', sans-serif;
+}
+
+body.english .hero-content p {
+    font-family: 'Open Sans', sans-serif;
+}
+
+body.english .section-title h2 {
+    font-family: 'Roboto', sans-serif;
+}
+
+body.english .service-content h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+body.english .contact-info h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+body.english .footer h3 {
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Text alignment for English */
+body.english .text-center {
+    text-align: center;
+}
+
+body.english .hero-content {
+    text-align: center;
+}
+
+body.english .about-text {
+    text-align: left;
+}
+
+body.english .service-content {
+    text-align: left;
+}
+
+body.english .contact-info {
+    text-align: left;
+}
+
+body.english .footer-section {
+    text-align: left;
+}
+
+/* RTL/LTR specific adjustments */
+body.english .contact-info-item {
+    flex-direction: row;
+}
+
+body.english .contact-info-item i {
+    margin-right: 15px;
+    margin-left: 0;
+}
+
+body.english .footer-logo {
+    text-align: left;
+}
+
+body.english .social-links {
+    justify-content: flex-start;
+}
+

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا - جيوساف للتحقيقات الجيوتقنية</title>
+    <!-- ربط ملفات CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.jpg" alt="شعار جيوساف">
+                </a>
+            </div>
+            <div class="language-switcher">
+                <button id="lang-ar" class="lang-button active">AR</button>
+                <button id="lang-en" class="lang-button">EN</button>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                <li><a href="about.html" data-translate="about">عن الشركة</a></li>
+                <li><a href="services.html" data-translate="services">خدماتنا</a></li>
+                <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- صورة الغلاف -->
+    <section class="page-header" style="background-image: url('images/t3.jpg');">
+        <div class="overlay"></div>
+        <div class="container">
+            <h1><span data-translate="services">خدماتنا</span></h1>
+            <div class="breadcrumb">
+                <a href="index.html" data-translate="home">الرئيسية</a> / <span data-translate="services">خدماتنا</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services-page">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2 data-translate="ourServices">خدماتنا المتميزة</h2>
+                <p data-translate="servicesIntro">نقدم مجموعة متكاملة من الخدمات الجيوتقنية بأعلى معايير الجودة والدقة</p>
+            </div>
+            
+            <div class="services-grid reveal">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 data-translate="soilTesting">فحص التربة</h3>
+                    <p data-translate="soilTestingDesc">نقدم خدمات فحص التربة الشاملة لتحديد خصائصها وقدرتها على تحمل الأحمال، مما يساعد في تصميم الأساسات المناسبة للمشاريع. تشمل الفحوصات تحديد نوع التربة، قوة تحملها، نسبة الرطوبة، ومعامل التمدد والانكماش.</p>
+                    <div class="service-image">
+                        <img src="images/t2.jpg" alt="فحص التربة">
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3 data-translate="geotechnicalStudies">الدراسات الجيوتقنية</h3>
+                    <p data-translate="geotechnicalStudiesDesc">نقوم بإجراء دراسات جيوتقنية شاملة للمواقع لتقييم الظروف الجيولوجية وتحديد المخاطر المحتملة وتقديم التوصيات اللازمة. تشمل الدراسات تحليل طبقات التربة، تقييم استقرار المنحدرات، وتحديد مستوى المياه الجوفية.</p>
+                    <div class="service-image">
+                        <img src="images/t3.jpg" alt="الدراسات الجيوتقنية">
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <h3 data-translate="exploratoryDrilling">حفر الآبار الاستكشافية</h3>
+                    <p data-translate="exploratoryDrillingDesc">نقوم بحفر الآبار الاستكشافية لجمع عينات من التربة وإجراء الاختبارات اللازمة لتحديد طبقات التربة وخصائصها. نستخدم أحدث معدات الحفر للوصول إلى الأعماق المطلوبة بدقة وكفاءة.</p>
+                    <div class="service-image">
+                        <img src="images/t4.jpg" alt="حفر الآبار الاستكشافية">
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 data-translate="soilReports">تقارير التربة</h3>
+                    <p data-translate="soilReportsDesc">نقدم تقارير مفصلة ودقيقة عن نتائج فحوصات التربة والدراسات الجيوتقنية، متضمنة التوصيات الهندسية اللازمة لتصميم الأساسات وأعمال الحفر والردم. تشمل التقارير رسومات توضيحية وجداول بيانية لتسهيل فهم النتائج.</p>
+                    <div class="service-image">
+                        <img src="images/t1.jpg" alt="تقارير التربة">
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 data-translate="siteTesting">اختبارات الموقع</h3>
+                    <p data-translate="siteTestingDesc">نقوم بإجراء اختبارات ميدانية في الموقع لتحديد خصائص التربة بشكل مباشر، مثل اختبار اختراق المخروط، اختبار الاختراق القياسي، واختبار تحميل اللوحة. هذه الاختبارات توفر بيانات دقيقة عن قوة تحمل التربة وخصائصها الميكانيكية.</p>
+                    <div class="service-image">
+                        <img src="images/g2.jpg" alt="اختبارات الموقع">
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 data-translate="engineeringConsultation">الاستشارات الهندسية</h3>
+                    <p data-translate="engineeringConsultationDesc">نقدم استشارات هندسية متخصصة في مجال الجيوتقنية لمساعدة العملاء في اتخاذ القرارات الهندسية السليمة. تشمل الاستشارات تقييم المخاطر الجيوتقنية، اختيار طرق التأسيس المناسبة، وحلول معالجة التربة.</p>
+                    <div class="service-image">
+                        <img src="images/t1.jpg" alt="الاستشارات الهندسية">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عملية العمل -->
+    <section class="work-process">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2 data-translate="workProcess">عملية العمل</h2>
+                <p data-translate="workProcessDesc">نتبع منهجية عمل احترافية لضمان تقديم خدمات عالية الجودة</p>
+            </div>
+            
+            <div class="process-container reveal">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 data-translate="step1Title">استلام الطلب</h3>
+                        <p data-translate="step1Desc">استلام طلب العميل وتحديد متطلباته واحتياجاته بدقة.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 data-translate="step2Title">زيارة الموقع</h3>
+                        <p data-translate="step2Desc">زيارة الموقع لمعاينته وتحديد نطاق العمل المطلوب.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 data-translate="step3Title">إعداد خطة العمل</h3>
+                        <p data-translate="step3Desc">إعداد خطة عمل تفصيلية تتضمن الفحوصات والاختبارات المطلوبة.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 data-translate="step4Title">تنفيذ الاختبارات</h3>
+                        <p data-translate="step4Desc">تنفيذ الاختبارات والفحوصات اللازمة في الموقع وفي المختبر.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 data-translate="step5Title">تحليل النتائج</h3>
+                        <p data-translate="step5Desc">تحليل نتائج الاختبارات واستخلاص التوصيات الهندسية.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3 data-translate="step6Title">إعداد التقرير</h3>
+                        <p data-translate="step6Desc">إعداد تقرير مفصل يتضمن النتائج والتوصيات والرسومات التوضيحية.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3 data-translate="step7Title">تسليم المشروع</h3>
+                        <p data-translate="step7Desc">تسليم التقرير النهائي للعميل وشرح النتائج والتوصيات.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2 data-translate="faq">الأسئلة الشائعة</h2>
+            </div>
+            
+            <div class="faq-container reveal">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-translate="faq1Question">ما هي أهمية فحص التربة قبل البناء؟</h3>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq1Answer">فحص التربة قبل البناء يساعد في تحديد نوع التربة وخصائصها وقدرتها على تحمل الأحمال، مما يساعد في تصميم الأساسات المناسبة للمبنى وتجنب المشاكل المستقبلية مثل الهبوط والتشققات.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-translate="faq2Question">كم تستغرق عملية فحص التربة؟</h3>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq2Answer">تختلف مدة فحص التربة حسب حجم المشروع وتعقيده، ولكن بشكل عام تستغرق من 3 إلى 14 يوم عمل، تشمل الزيارة الميدانية وأخذ العينات وإجراء الاختبارات وإعداد التقرير النهائي.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-translate="faq3Question">ما هي المعلومات التي يتضمنها تقرير فحص التربة؟</h3>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq3Answer">يتضمن تقرير فحص التربة معلومات عن طبقات التربة وسماكتها، خصائص التربة الفيزيائية والميكانيكية، مستوى المياه الجوفية، قدرة تحمل التربة، توصيات لتصميم الأساسات، وتوصيات لأعمال الحفر والردم.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-translate="faq4Question">هل يمكن إجراء فحص التربة بعد بدء البناء؟</h3>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq4Answer">من الأفضل إجراء فحص التربة قبل بدء البناء، ولكن يمكن إجراؤه في أي مرحلة من مراحل المشروع إذا ظهرت مشاكل أو تحديات تتعلق بالتربة. في حالة المباني القائمة، يمكن إجراء فحوصات خاصة لتقييم حالة التربة والأساسات.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3 data-translate="faq5Question">ما هي أنواع الاختبارات التي تجرونها على التربة؟</h3>
+                        <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq5Answer">نجري مجموعة متنوعة من الاختبارات مثل اختبار الاختراق القياسي (SPT)، اختبار اختراق المخروط (CPT)، اختبار تحميل اللوحة، اختبارات تصنيف التربة، اختبارات الضغط غير المحصور، اختبارات القص المباشر، واختبارات الضغط الثلاثي المحوري.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>    <!-- الذيل -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="images/logo.jpg" alt="شعار جيوساف">
+                    <h3>جيوساف</h3>
+                </div>
+                <p data-translate="footerDescription">شركة متخصصة في التحقيقات الجيوتقنية وفحص التربة، نقدم خدمات عالية الجودة بأحدث التقنيات والمعدات.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 data-translate="quickLinks">روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-translate="home">الرئيسية</a></li>
+                    <li><a href="about.html" data-translate="about">عن الشركة</a></li>
+                    <li><a href="services.html" data-translate="services">خدماتنا</a></li>
+                    <li><a href="contact.html" data-translate="contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-translate="servicesFooter">خدماتنا</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html" data-translate="soilTesting">فحص التربة</a></li>
+                    <li><a href="services.html" data-translate="geotechnicalStudies">الدراسات الجيوتقنية</a></li>
+                    <li><a href="services.html" data-translate="exploratoryDrilling">حفر الآبار الاستكشافية</a></li>
+                    <li><a href="services.html" data-translate="soilReports">تقارير التربة</a></li>
+                    <li><a href="services.html" data-translate="engineeringConsultation">الاستشارات الهندسية</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-translate="contact">اتصل بنا</h3>
+                <div class="footer-video">
+                    <video width="100%" autoplay muted loop>
+                        <source src="videos/vid.mp4" type="video/mp4">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p data-translate="copyright">&copy; 2025 جيوساف للتحقيقات الجيوتقنية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>container footer-bottom">
+            <p data-translate="copyright">&copy; 2025 جيوساف للتحقيقات الجيوتقنية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>ف للتحقيقات الجيوتقنية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- زر التمرير للأعلى -->
+    <div class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- ربط ملفات JavaScript -->
+    <script src="js/language.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
